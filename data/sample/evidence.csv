@@ -1,0 +1,41 @@
+system,control,status,date,note
+AI-01,C02,done,2026-02-10,annual validation
+AI-01,C03,done,2026-11-01,monthly monitoring pack
+AI-01,C04,done,2026-01-20,underwriter override procedure
+AI-01,C11,done,2025-11-05,DPIA
+AI-02,C02,done,2025-08-14,first validation
+AI-02,C03,done,2026-11-01,field-accuracy dashboard
+AI-02,C04,done,2026-03-02,underwriter checks every field
+AI-02,C11,done,2025-07-30,DPIA
+AI-03,C02,done,2026-05-20,conversation-quality validation
+AI-03,C03,done,2026-11-15,quality monitoring
+AI-03,C04,done,2026-05-20,handover to adviser
+AI-03,C05,done,2026-10-12,kill switch drill
+AI-03,C09,done,2026-07-28,"""You are chatting with an AI assistant"" banner"
+AI-03,C11,done,2026-04-02,DPIA
+AI-03,C12,done,2026-11-02,log review
+AI-04,C02,missing,,
+AI-04,C03,done,2026-10-01,
+AI-04,C04,missing,,
+AI-04,C05,done,2026-05-03,kill switch drill
+AI-04,C11,done,2026-02-11,DPIA
+AI-04,C12,done,2026-11-20,log review
+AI-05,C02,done,2025-04-30,validation by second line
+AI-05,C03,done,2026-11-05,
+AI-05,C04,done,2025-04-30,analyst decides every report
+AI-05,C11,done,2024-12-01,DPIA
+AI-06,C02,done,2026-08-30,
+AI-06,C03,done,2026-11-28,
+AI-06,C04,done,2026-08-30,customer confirmation in app
+AI-06,C11,done,2025-09-09,DPIA
+AI-08,C11,done,2026-06-01,DPIA
+AI-09,C04,done,2026-01-10,recruiter reviews every ranking
+AI-10,C02,done,2026-03-31,
+AI-10,C03,done,2026-11-29,
+AI-10,C04,done,2026-03-31,ALCO reviews the forecast
+AI-11,C02,done,2026-09-01,
+AI-11,C03,done,2026-11-10,
+AI-11,C04,done,2026-09-01,handler sends every reply
+AI-11,C05,done,2026-09-22,
+AI-11,C11,done,2026-08-15,DPIA
+AI-11,C12,done,2026-11-18,

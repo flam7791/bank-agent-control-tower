@@ -1,0 +1,68 @@
+{
+  "version": "0.1.0",
+  "checked_on": "2026-12-03",
+  "note": "Proposals for the risk committee and counsel, not legal conclusions. Re-check every source before relying on a date.",
+  "sources": {
+    "AIA": {
+      "name": "EU AI Act, Regulation (EU) 2024/1689, as amended by the Digital Omnibus on AI, Regulation (EU) 2026/1744 (in force 27 July 2026)"
+    },
+    "DORA": {
+      "name": "Digital Operational Resilience Act, Regulation (EU) 2022/2554 (applies from 17 January 2025 to EU financial entities, including their arrangements with ICT third-party providers)"
+    },
+    "SS1/23": {
+      "name": "PRA Supervisory Statement SS1/23, Model risk management principles for banks (effective 17 May 2024; amended 23 April 2026). Applies to UK banks with internal-model approval (IRB, IMA, IMM); the PRA expects other banks to consider it proportionately"
+    },
+    "SR26-2": {
+      "name": "US interagency Revised Guidance on Model Risk Management, SR 26-2 / OCC 2026-13 (17 April 2026); rescinds SR 11-7, is aimed mainly at larger banking organisations, and scopes out generative and agentic AI, which follow the bank's wider risk governance"
+    },
+    "GDPR": {
+      "name": "GDPR, Regulation (EU) 2016/679, Article 35 (data protection impact assessment)"
+    }
+  },
+  "ai_act": {
+    "high_risk_annex_iii_applies_from": "2027-12-02",
+    "transparency_art50_applies_from": "2026-08-02",
+    "high_risk_uses": {
+      "creditworthiness": {
+        "basis": "Annex III point 5(b): creditworthiness or credit scoring of natural persons",
+        "excluded_if": "fraud_detection"
+      },
+      "life_health_insurance_pricing": {
+        "basis": "Annex III point 5(c): risk assessment and pricing for life and health insurance"
+      },
+      "employment": {
+        "basis": "Annex III point 4: recruitment, selection, promotion or termination of workers"
+      }
+    },
+    "fria_for_uses": [
+      "creditworthiness",
+      "life_health_insurance_pricing"
+    ],
+    "transparency_if": "customer_facing_generative"
+  },
+  "mrm": {
+    "validation_max_age_days": {
+      "1": 365,
+      "2": 730,
+      "3": null
+    },
+    "monitoring_required_tiers": [
+      1,
+      2
+    ]
+  },
+  "agents": {
+    "high_impact_permissions": [
+      "write",
+      "payment",
+      "external"
+    ],
+    "autonomy_levels": [
+      "suggest",
+      "act-with-approval",
+      "act"
+    ],
+    "kill_switch_test_max_age_days": 90,
+    "unused_permission_window_days": 90
+  }
+}

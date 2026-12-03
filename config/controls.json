@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "controls": [
+    {"id": "C01", "name": "Owner and purpose recorded in the inventory", "applies": "all", "source": "SS1/23 principle 1 (model identification); DORA Art. 8 (ICT asset identification)", "evidence": "inventory record with accountable owner"},
+    {"id": "C02", "name": "Independent validation within the tier's interval", "applies": "tier 1-2", "source": "SS1/23 principle 4 (independent model validation)", "evidence": "validation report and date"},
+    {"id": "C03", "name": "Performance and drift monitoring in place", "applies": "tier 1-2", "source": "SS1/23 principle 4 (validation and ongoing monitoring)", "evidence": "monitoring dashboard or report"},
+    {"id": "C04", "name": "Human oversight defined for the decision", "applies": "all decision-making systems", "source": "AI Act Art. 14 and Art. 26 (deployer oversight, high-risk); bank policy otherwise", "evidence": "oversight procedure and named role"},
+    {"id": "C05", "name": "Kill switch in place and tested", "applies": "agents and customer-facing generative AI", "source": "bank agent policy; DORA Art. 11 (response and recovery)", "evidence": "test record within 90 days"},
+    {"id": "C06", "name": "Tool permissions least-privilege", "applies": "agents", "source": "bank agent policy; DORA Art. 9 (protection and prevention)", "evidence": "permission review: every granted permission used in 90 days or justified"},
+    {"id": "C07", "name": "Provider in the DORA register of information", "applies": "third-party provider", "source": "DORA Art. 28(3)", "evidence": "register entry"},
+    {"id": "C08", "name": "Exit plan for a provider supporting a critical or important function", "applies": "provider supporting a critical or important function", "source": "DORA Art. 28(8)", "evidence": "tested exit strategy"},
+    {"id": "C09", "name": "Transparency notice to customers that they interact with AI", "applies": "customer-facing generative AI", "source": "AI Act Art. 50 (applies from 2 August 2026)", "evidence": "notice text and screenshot"},
+    {"id": "C10", "name": "Fundamental rights impact assessment", "applies": "high-risk credit scoring or life/health pricing", "source": "AI Act Art. 27 (applies with the high-risk regime, 2 December 2027)", "evidence": "FRIA document"},
+    {"id": "C11", "name": "Data protection impact assessment", "applies": "personal data at scale or automated decisions", "source": "GDPR Art. 35", "evidence": "DPIA signed off by the DPO"},
+    {"id": "C12", "name": "Action log retained and reviewed", "applies": "agents", "source": "AI Act Art. 12 and 26(6) for high-risk; bank agent policy", "evidence": "log retention setting and last review"}
+  ]
+}

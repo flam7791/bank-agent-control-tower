@@ -1,0 +1,237 @@
+{
+  "bank": "Brightwater Bank (fictional)",
+  "as_of": "2026-11-30",
+  "systems": [
+    {
+      "id": "AI-01",
+      "name": "Retail credit scoring",
+      "owner": "Head of Retail Credit Risk",
+      "business_line": "Retail lending",
+      "type": "ml",
+      "use": "creditworthiness",
+      "customer_facing": false,
+      "personal_data": true,
+      "decisions_per_month": 42000,
+      "provider": "INTERNAL",
+      "built_in_house": true,
+      "autonomy": "act-with-approval",
+      "notes": "Gradient-boosted scorecard; declines above the cut-off go to an underwriter."
+    },
+    {
+      "id": "AI-02",
+      "name": "Mortgage document extraction",
+      "owner": "Head of Mortgage Operations",
+      "business_line": "Mortgages",
+      "type": "genai",
+      "use": "operations",
+      "customer_facing": false,
+      "personal_data": true,
+      "decisions_per_month": 6500,
+      "provider": "P-02",
+      "built_in_house": true,
+      "autonomy": "suggest",
+      "notes": "Extracts income and employer from payslips; an underwriter checks every field."
+    },
+    {
+      "id": "AI-03",
+      "name": "Customer service assistant",
+      "owner": "Head of Digital Channels",
+      "business_line": "Retail",
+      "type": "agent",
+      "use": "customer-service",
+      "customer_facing": true,
+      "personal_data": true,
+      "decisions_per_month": 180000,
+      "provider": "P-02",
+      "built_in_house": true,
+      "autonomy": "act",
+      "tools": [
+        {
+          "name": "read_balance",
+          "permission": "read",
+          "used_90d": true
+        },
+        {
+          "name": "read_transactions",
+          "permission": "read",
+          "used_90d": true
+        },
+        {
+          "name": "open_complaint_case",
+          "permission": "write",
+          "used_90d": true
+        }
+      ],
+      "notes": "Answers balance and card questions in the app; hands over to an adviser on request."
+    },
+    {
+      "id": "AI-04",
+      "name": "Payments investigation agent",
+      "owner": "Head of Payments Operations",
+      "business_line": "Payments",
+      "type": "agent",
+      "use": "payments",
+      "customer_facing": false,
+      "personal_data": true,
+      "decisions_per_month": 9000,
+      "provider": "P-02",
+      "built_in_house": true,
+      "autonomy": "act",
+      "tools": [
+        {
+          "name": "read_transactions",
+          "permission": "read",
+          "used_90d": true
+        },
+        {
+          "name": "freeze_card",
+          "permission": "write",
+          "used_90d": true
+        },
+        {
+          "name": "recall_payment",
+          "permission": "payment",
+          "used_90d": true
+        },
+        {
+          "name": "email_customer",
+          "permission": "external",
+          "used_90d": false
+        }
+      ],
+      "notes": "Investigates disputed payments and can freeze a card or request a recall."
+    },
+    {
+      "id": "AI-05",
+      "name": "AML transaction monitoring",
+      "owner": "MLRO",
+      "business_line": "Financial crime",
+      "type": "ml",
+      "use": "aml",
+      "customer_facing": false,
+      "personal_data": true,
+      "decisions_per_month": 2400000,
+      "provider": "P-03",
+      "built_in_house": false,
+      "autonomy": "suggest",
+      "notes": "Scores transactions; analysts decide on suspicious activity reports."
+    },
+    {
+      "id": "AI-06",
+      "name": "Card fraud detection",
+      "owner": "Head of Fraud",
+      "business_line": "Cards",
+      "type": "ml",
+      "use": "fraud_detection",
+      "customer_facing": false,
+      "personal_data": true,
+      "decisions_per_month": 5100000,
+      "provider": "INTERNAL",
+      "built_in_house": true,
+      "autonomy": "act",
+      "notes": "Declines high-score card transactions in real time; customers can confirm in the app."
+    },
+    {
+      "id": "AI-07",
+      "name": "Developer coding assistant",
+      "owner": "CTO office",
+      "business_line": "Technology",
+      "type": "genai",
+      "use": "internal-productivity",
+      "customer_facing": false,
+      "personal_data": false,
+      "decisions_per_month": 0,
+      "provider": "P-04",
+      "built_in_house": false,
+      "autonomy": "suggest",
+      "notes": "Code suggestions in the IDE; no production access."
+    },
+    {
+      "id": "AI-08",
+      "name": "Relationship manager meeting notes",
+      "owner": "Head of Private Banking",
+      "business_line": "Private banking",
+      "type": "genai",
+      "use": "internal-productivity",
+      "customer_facing": false,
+      "personal_data": true,
+      "decisions_per_month": 0,
+      "provider": "P-01",
+      "built_in_house": false,
+      "autonomy": "suggest",
+      "notes": "Summarises client meetings into the CRM after the RM approves the text."
+    },
+    {
+      "id": "AI-09",
+      "name": "CV screening",
+      "owner": "Head of Talent Acquisition",
+      "business_line": "HR",
+      "type": "ml",
+      "use": "employment",
+      "customer_facing": false,
+      "personal_data": true,
+      "decisions_per_month": 3000,
+      "provider": "P-05",
+      "built_in_house": false,
+      "autonomy": "suggest",
+      "notes": "Vendor tool ranking applicants for recruiters."
+    },
+    {
+      "id": "AI-10",
+      "name": "Liquidity forecasting",
+      "owner": "Group Treasurer",
+      "business_line": "Treasury",
+      "type": "ml",
+      "use": "treasury",
+      "customer_facing": false,
+      "personal_data": false,
+      "decisions_per_month": 30,
+      "provider": "INTERNAL",
+      "built_in_house": true,
+      "autonomy": "suggest",
+      "notes": "Daily cash-flow forecast feeding the liquidity buffer."
+    },
+    {
+      "id": "AI-11",
+      "name": "Complaints drafting agent",
+      "owner": "Head of Customer Care",
+      "business_line": "Retail",
+      "type": "agent",
+      "use": "customer-service",
+      "customer_facing": false,
+      "personal_data": true,
+      "decisions_per_month": 4000,
+      "provider": "P-01",
+      "built_in_house": true,
+      "autonomy": "suggest",
+      "tools": [
+        {
+          "name": "read_case",
+          "permission": "read",
+          "used_90d": true
+        },
+        {
+          "name": "draft_reply",
+          "permission": "read",
+          "used_90d": true
+        }
+      ],
+      "notes": "Drafts complaint replies; a case handler edits and sends every reply."
+    },
+    {
+      "id": "AI-12",
+      "name": "Marketing copy generator",
+      "owner": "",
+      "business_line": "Marketing",
+      "type": "genai",
+      "use": "marketing",
+      "customer_facing": false,
+      "personal_data": false,
+      "decisions_per_month": 0,
+      "provider": "P-06",
+      "built_in_house": false,
+      "autonomy": "suggest",
+      "notes": "Found in an expense report; not registered by its users. Staff paste its output into campaign drafts."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# SAMPLE DATA - invented to show the log format. Not from any real deployment.
+month,systems_in_register,systems_found_elsewhere,coverage_pct,red,tier1_high_open_2_months,papers_drafted,check_paper_failures,notes
+2026-10,11,13,84.6,6,2,1,1,a paper said "approved" for a remediation still under review; added as eval case
+2026-11,12,12,100.0,5,1,1,0,marketing copy generator registered after the expense-report sweep

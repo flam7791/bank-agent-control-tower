@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or refer to this software, please cite it as below."
+type: software
+title: bank-agent-control-tower
+abstract: "Agentic AI control tower for a bank: inventory, risk tiers, proposed EU AI Act categories, controls sourced to SS1/23, DORA, the AI Act and GDPR, agent permissions, provider concentration, and an agent that drafts the AI risk committee paper."
+authors:
+  - given-names: Flavio
+    family-names: Mericio
+version: 0.1.0
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/flam7791/bank-agent-control-tower"
+url: "https://github.com/flam7791/bank-agent-control-tower"
+keywords:
+  - agentic-ai
+  - model-risk-management
+  - eu-ai-act
+  - dora
+  - banking

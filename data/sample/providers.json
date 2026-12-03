@@ -1,0 +1,10 @@
+{
+  "providers": [
+    {"id": "P-01", "name": "Cloud platform provider (fictional)", "service": "Cloud AI platform and hosted models", "in_register": true, "critical_or_important": true, "exit_plan_tested": "2026-06-15", "data_location": "EU"},
+    {"id": "P-02", "name": "Model API provider (fictional)", "service": "Large language model API", "in_register": true, "critical_or_important": true, "exit_plan_tested": null, "data_location": "US"},
+    {"id": "P-03", "name": "Financial crime software vendor (fictional)", "service": "Transaction monitoring software", "in_register": true, "critical_or_important": true, "exit_plan_tested": "2025-03-01", "data_location": "EU"},
+    {"id": "P-04", "name": "Developer tools vendor (fictional)", "service": "Coding assistant", "in_register": true, "critical_or_important": false, "exit_plan_tested": null, "data_location": "EU"},
+    {"id": "P-05", "name": "HR software vendor (fictional)", "service": "Applicant tracking with CV ranking", "in_register": false, "critical_or_important": false, "exit_plan_tested": null, "data_location": "EU"},
+    {"id": "P-06", "name": "Content tool vendor (fictional)", "service": "Marketing copy generation", "in_register": false, "critical_or_important": false, "exit_plan_tested": null, "data_location": "unknown"}
+  ]
+}

@@ -1,0 +1,1042 @@
+{
+  "meta": {
+    "tool": "agentct",
+    "version": "0.1.0",
+    "sample_data": true,
+    "status": "PROPOSALS for the AI risk committee and counsel; not a compliance opinion"
+  },
+  "as_of": "2027-06-30",
+  "bank": "Brightwater Bank (fictional)",
+  "regulation_checked_on": "2026-12-03",
+  "portfolio": {
+    "systems": 12,
+    "by_tier": {
+      "1": 7,
+      "2": 3,
+      "3": 2
+    },
+    "by_rag": {
+      "red": 6,
+      "amber": 3,
+      "green": 3
+    },
+    "by_ai_act_category": {
+      "high-risk (proposed)": 2,
+      "no specific obligation (proposed)": 9,
+      "transparency (proposed)": 1
+    },
+    "agents": 3,
+    "findings": {
+      "high": 12,
+      "medium": 8,
+      "low": 1
+    }
+  },
+  "deadlines": [
+    {
+      "what": "AI Act Article 50 transparency",
+      "date": "2026-08-02",
+      "days_from_as_of": -332
+    },
+    {
+      "what": "AI Act high-risk obligations (Annex III)",
+      "date": "2027-12-02",
+      "days_from_as_of": 155
+    }
+  ],
+  "providers": [
+    {
+      "id": "P-01",
+      "service": "Cloud AI platform and hosted models",
+      "systems": [
+        "AI-08",
+        "AI-11"
+      ],
+      "tier1_systems": [],
+      "critical_or_important": true,
+      "in_register": true,
+      "exit_plan_tested": "2026-06-15",
+      "data_location": "EU",
+      "concentration_flag": false
+    },
+    {
+      "id": "P-02",
+      "service": "Large language model API",
+      "systems": [
+        "AI-02",
+        "AI-03",
+        "AI-04"
+      ],
+      "tier1_systems": [
+        "AI-03",
+        "AI-04"
+      ],
+      "critical_or_important": true,
+      "in_register": true,
+      "exit_plan_tested": null,
+      "data_location": "US",
+      "concentration_flag": true
+    },
+    {
+      "id": "P-03",
+      "service": "Transaction monitoring software",
+      "systems": [
+        "AI-05"
+      ],
+      "tier1_systems": [
+        "AI-05"
+      ],
+      "critical_or_important": true,
+      "in_register": true,
+      "exit_plan_tested": "2025-03-01",
+      "data_location": "EU",
+      "concentration_flag": false
+    },
+    {
+      "id": "P-04",
+      "service": "Coding assistant",
+      "systems": [
+        "AI-07"
+      ],
+      "tier1_systems": [],
+      "critical_or_important": false,
+      "in_register": true,
+      "exit_plan_tested": null,
+      "data_location": "EU",
+      "concentration_flag": false
+    },
+    {
+      "id": "P-05",
+      "service": "Applicant tracking with CV ranking",
+      "systems": [
+        "AI-09"
+      ],
+      "tier1_systems": [
+        "AI-09"
+      ],
+      "critical_or_important": false,
+      "in_register": false,
+      "exit_plan_tested": null,
+      "data_location": "EU",
+      "concentration_flag": false
+    },
+    {
+      "id": "P-06",
+      "service": "Marketing copy generation",
+      "systems": [
+        "AI-12"
+      ],
+      "tier1_systems": [],
+      "critical_or_important": false,
+      "in_register": false,
+      "exit_plan_tested": null,
+      "data_location": "unknown",
+      "concentration_flag": false
+    }
+  ],
+  "decisions_for_committee": [
+    {
+      "system": "AI-01",
+      "name": "Retail credit scoring",
+      "tier": 1,
+      "high_findings": [
+        "C02"
+      ],
+      "options": [
+        "approve a remediation plan with dates",
+        "restrict autonomy or scope until fixed",
+        "pause the system"
+      ]
+    },
+    {
+      "system": "AI-03",
+      "name": "Customer service assistant",
+      "tier": 1,
+      "high_findings": [
+        "AUTONOMY",
+        "C02",
+        "C05",
+        "C08"
+      ],
+      "options": [
+        "approve a remediation plan with dates",
+        "restrict autonomy or scope until fixed",
+        "pause the system"
+      ]
+    },
+    {
+      "system": "AI-04",
+      "name": "Payments investigation agent",
+      "tier": 1,
+      "high_findings": [
+        "C02",
+        "C05",
+        "C06",
+        "C08"
+      ],
+      "options": [
+        "approve a remediation plan with dates",
+        "restrict autonomy or scope until fixed",
+        "pause the system"
+      ]
+    },
+    {
+      "system": "AI-05",
+      "name": "AML transaction monitoring",
+      "tier": 1,
+      "high_findings": [
+        "C02"
+      ],
+      "options": [
+        "approve a remediation plan with dates",
+        "restrict autonomy or scope until fixed",
+        "pause the system"
+      ]
+    },
+    {
+      "system": "AI-09",
+      "name": "CV screening",
+      "tier": 1,
+      "high_findings": [
+        "C02"
+      ],
+      "options": [
+        "approve a remediation plan with dates",
+        "restrict autonomy or scope until fixed",
+        "pause the system"
+      ]
+    },
+    {
+      "system": "AI-10",
+      "name": "Liquidity forecasting",
+      "tier": 1,
+      "high_findings": [
+        "C02"
+      ],
+      "options": [
+        "approve a remediation plan with dates",
+        "restrict autonomy or scope until fixed",
+        "pause the system"
+      ]
+    }
+  ],
+  "systems": [
+    {
+      "id": "AI-01",
+      "name": "Retail credit scoring",
+      "owner": "Head of Retail Credit Risk",
+      "type": "ml",
+      "use": "creditworthiness",
+      "autonomy": "act-with-approval",
+      "provider": "INTERNAL",
+      "tier": 1,
+      "tier_reason": "material use (creditworthiness)",
+      "ai_act": {
+        "category": "high-risk (proposed)",
+        "basis": "Annex III point 5(b): creditworthiness or credit scoring of natural persons",
+        "role": "provider and deployer",
+        "applies_from": "2027-12-02"
+      },
+      "rag": "red",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "expired",
+          "detail": "last validation 505 days ago (tier 1 limit 365)"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "ok",
+          "detail": "evidence 2026-11-01"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2026-01-20"
+        },
+        {
+          "control": "C10",
+          "name": "Fundamental rights impact assessment",
+          "status": "due",
+          "detail": "FRIA needed before 2027-12-02"
+        },
+        {
+          "control": "C11",
+          "name": "Data protection impact assessment",
+          "status": "ok",
+          "detail": "evidence 2025-11-05"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "control": "C02",
+          "text": "Independent validation within the tier's interval: last validation 505 days ago (tier 1 limit 365)"
+        },
+        {
+          "severity": "medium",
+          "control": "C10",
+          "text": "Fundamental rights impact assessment: FRIA needed before 2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "AI-02",
+      "name": "Mortgage document extraction",
+      "owner": "Head of Mortgage Operations",
+      "type": "genai",
+      "use": "operations",
+      "autonomy": "suggest",
+      "provider": "P-02",
+      "tier": 2,
+      "tier_reason": "personal data, customers or volume",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "not a listed high-risk use",
+        "role": "provider and deployer",
+        "applies_from": null
+      },
+      "rag": "amber",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "ok",
+          "detail": "validated 2025-08-14"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "ok",
+          "detail": "evidence 2026-11-01"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2026-03-02"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "ok",
+          "detail": "P-02 in the register"
+        },
+        {
+          "control": "C08",
+          "name": "Exit plan for a provider supporting a critical or important function",
+          "status": "missing",
+          "detail": "no tested exit plan for P-02"
+        },
+        {
+          "control": "C11",
+          "name": "Data protection impact assessment",
+          "status": "ok",
+          "detail": "evidence 2025-07-30"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "medium",
+          "control": "C08",
+          "text": "Exit plan for a provider supporting a critical or important function: no tested exit plan for P-02"
+        }
+      ]
+    },
+    {
+      "id": "AI-03",
+      "name": "Customer service assistant",
+      "owner": "Head of Digital Channels",
+      "type": "agent",
+      "use": "customer-service",
+      "autonomy": "act",
+      "provider": "P-02",
+      "tier": 1,
+      "tier_reason": "customer-facing at volume",
+      "ai_act": {
+        "category": "transparency (proposed)",
+        "basis": "Article 50(1): as provider, design the system so people are told they interact with AI",
+        "role": "provider and deployer",
+        "applies_from": "2026-08-02"
+      },
+      "rag": "red",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "expired",
+          "detail": "last validation 406 days ago (tier 1 limit 365)"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "ok",
+          "detail": "evidence 2026-11-15"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2026-05-20"
+        },
+        {
+          "control": "C05",
+          "name": "Kill switch in place and tested",
+          "status": "expired",
+          "detail": "last tested 261 days ago (limit 90)"
+        },
+        {
+          "control": "C06",
+          "name": "Tool permissions least-privilege",
+          "status": "ok",
+          "detail": "every high-impact permission in use"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "ok",
+          "detail": "P-02 in the register"
+        },
+        {
+          "control": "C08",
+          "name": "Exit plan for a provider supporting a critical or important function",
+          "status": "missing",
+          "detail": "no tested exit plan for P-02"
+        },
+        {
+          "control": "C09",
+          "name": "Transparency notice to customers that they interact with AI",
+          "status": "ok",
+          "detail": "evidence 2026-07-28"
+        },
+        {
+          "control": "C11",
+          "name": "Data protection impact assessment",
+          "status": "ok",
+          "detail": "evidence 2026-04-02"
+        },
+        {
+          "control": "C12",
+          "name": "Action log retained and reviewed",
+          "status": "ok",
+          "detail": "evidence 2026-11-02"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "control": "AUTONOMY",
+          "text": "tier 1 agent acts without approval on high-impact tools: open_complaint_case"
+        },
+        {
+          "severity": "high",
+          "control": "C02",
+          "text": "Independent validation within the tier's interval: last validation 406 days ago (tier 1 limit 365)"
+        },
+        {
+          "severity": "high",
+          "control": "C05",
+          "text": "Kill switch in place and tested: last tested 261 days ago (limit 90)"
+        },
+        {
+          "severity": "high",
+          "control": "C08",
+          "text": "Exit plan for a provider supporting a critical or important function: no tested exit plan for P-02"
+        }
+      ]
+    },
+    {
+      "id": "AI-04",
+      "name": "Payments investigation agent",
+      "owner": "Head of Payments Operations",
+      "type": "agent",
+      "use": "payments",
+      "autonomy": "act-with-approval",
+      "provider": "P-02",
+      "tier": 1,
+      "tier_reason": "material use (payments)",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "not a listed high-risk use",
+        "role": "provider and deployer",
+        "applies_from": null
+      },
+      "rag": "red",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "missing",
+          "detail": "no independent validation on record"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "ok",
+          "detail": "evidence 2026-10-01"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2027-01-20"
+        },
+        {
+          "control": "C05",
+          "name": "Kill switch in place and tested",
+          "status": "expired",
+          "detail": "last tested 423 days ago (limit 90)"
+        },
+        {
+          "control": "C06",
+          "name": "Tool permissions least-privilege",
+          "status": "missing",
+          "detail": "high-impact permission granted but unused in 90 days: email_customer"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "ok",
+          "detail": "P-02 in the register"
+        },
+        {
+          "control": "C08",
+          "name": "Exit plan for a provider supporting a critical or important function",
+          "status": "missing",
+          "detail": "no tested exit plan for P-02"
+        },
+        {
+          "control": "C11",
+          "name": "Data protection impact assessment",
+          "status": "ok",
+          "detail": "evidence 2026-02-11"
+        },
+        {
+          "control": "C12",
+          "name": "Action log retained and reviewed",
+          "status": "ok",
+          "detail": "evidence 2026-11-20"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "control": "C02",
+          "text": "Independent validation within the tier's interval: no independent validation on record"
+        },
+        {
+          "severity": "high",
+          "control": "C05",
+          "text": "Kill switch in place and tested: last tested 423 days ago (limit 90)"
+        },
+        {
+          "severity": "high",
+          "control": "C06",
+          "text": "Tool permissions least-privilege: high-impact permission granted but unused in 90 days: email_customer"
+        },
+        {
+          "severity": "high",
+          "control": "C08",
+          "text": "Exit plan for a provider supporting a critical or important function: no tested exit plan for P-02"
+        }
+      ]
+    },
+    {
+      "id": "AI-05",
+      "name": "AML transaction monitoring",
+      "owner": "MLRO",
+      "type": "ml",
+      "use": "aml",
+      "autonomy": "suggest",
+      "provider": "P-03",
+      "tier": 1,
+      "tier_reason": "material use (aml)",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "not a listed high-risk use",
+        "role": "deployer",
+        "applies_from": null
+      },
+      "rag": "red",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "expired",
+          "detail": "last validation 791 days ago (tier 1 limit 365)"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "ok",
+          "detail": "evidence 2026-11-05"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2025-04-30"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "ok",
+          "detail": "P-03 in the register"
+        },
+        {
+          "control": "C08",
+          "name": "Exit plan for a provider supporting a critical or important function",
+          "status": "ok",
+          "detail": "exit plan tested 2025-03-01"
+        },
+        {
+          "control": "C11",
+          "name": "Data protection impact assessment",
+          "status": "ok",
+          "detail": "evidence 2024-12-01"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "control": "C02",
+          "text": "Independent validation within the tier's interval: last validation 791 days ago (tier 1 limit 365)"
+        }
+      ]
+    },
+    {
+      "id": "AI-06",
+      "name": "Card fraud detection",
+      "owner": "Head of Fraud",
+      "type": "ml",
+      "use": "fraud_detection",
+      "autonomy": "act",
+      "provider": "INTERNAL",
+      "tier": 1,
+      "tier_reason": "material use (fraud_detection)",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "fraud detection is excluded from Annex III point 5(b)",
+        "role": "provider and deployer",
+        "applies_from": null
+      },
+      "rag": "green",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "ok",
+          "detail": "validated 2026-08-30"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "ok",
+          "detail": "evidence 2026-11-28"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2026-08-30"
+        },
+        {
+          "control": "C11",
+          "name": "Data protection impact assessment",
+          "status": "ok",
+          "detail": "evidence 2025-09-09"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "id": "AI-07",
+      "name": "Developer coding assistant",
+      "owner": "CTO office",
+      "type": "genai",
+      "use": "internal-productivity",
+      "autonomy": "suggest",
+      "provider": "P-04",
+      "tier": 3,
+      "tier_reason": "internal, no personal data, low volume",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "not a listed high-risk use",
+        "role": "deployer",
+        "applies_from": null
+      },
+      "rag": "green",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "ok",
+          "detail": "P-04 in the register"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "id": "AI-08",
+      "name": "Relationship manager meeting notes",
+      "owner": "Head of Private Banking",
+      "type": "genai",
+      "use": "internal-productivity",
+      "autonomy": "suggest",
+      "provider": "P-01",
+      "tier": 2,
+      "tier_reason": "personal data, customers or volume",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "not a listed high-risk use",
+        "role": "deployer",
+        "applies_from": null
+      },
+      "rag": "amber",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "missing",
+          "detail": "no independent validation on record"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "missing",
+          "detail": "no evidence on record"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "ok",
+          "detail": "P-01 in the register"
+        },
+        {
+          "control": "C08",
+          "name": "Exit plan for a provider supporting a critical or important function",
+          "status": "ok",
+          "detail": "exit plan tested 2026-06-15"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "medium",
+          "control": "C02",
+          "text": "Independent validation within the tier's interval: no independent validation on record"
+        },
+        {
+          "severity": "medium",
+          "control": "C03",
+          "text": "Performance and drift monitoring in place: no evidence on record"
+        }
+      ]
+    },
+    {
+      "id": "AI-09",
+      "name": "CV screening",
+      "owner": "Head of Talent Acquisition",
+      "type": "ml",
+      "use": "employment",
+      "autonomy": "suggest",
+      "provider": "P-05",
+      "tier": 1,
+      "tier_reason": "material use (employment)",
+      "ai_act": {
+        "category": "high-risk (proposed)",
+        "basis": "Annex III point 4: recruitment, selection, promotion or termination of workers",
+        "role": "deployer",
+        "applies_from": "2027-12-02"
+      },
+      "rag": "red",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "missing",
+          "detail": "no independent validation on record"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "missing",
+          "detail": "no evidence on record"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2026-01-10"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "missing",
+          "detail": "P-05 not in the register of information"
+        },
+        {
+          "control": "C11",
+          "name": "Data protection impact assessment",
+          "status": "missing",
+          "detail": "no evidence on record"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "control": "C02",
+          "text": "Independent validation within the tier's interval: no independent validation on record"
+        },
+        {
+          "severity": "medium",
+          "control": "C03",
+          "text": "Performance and drift monitoring in place: no evidence on record"
+        },
+        {
+          "severity": "medium",
+          "control": "C07",
+          "text": "Provider in the DORA register of information: P-05 not in the register of information"
+        },
+        {
+          "severity": "medium",
+          "control": "C11",
+          "text": "Data protection impact assessment: no evidence on record"
+        }
+      ]
+    },
+    {
+      "id": "AI-10",
+      "name": "Liquidity forecasting",
+      "owner": "Group Treasurer",
+      "type": "ml",
+      "use": "treasury",
+      "autonomy": "suggest",
+      "provider": "INTERNAL",
+      "tier": 1,
+      "tier_reason": "material use (treasury)",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "not a listed high-risk use",
+        "role": "provider and deployer",
+        "applies_from": null
+      },
+      "rag": "red",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "expired",
+          "detail": "last validation 456 days ago (tier 1 limit 365)"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "ok",
+          "detail": "evidence 2026-11-29"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2026-03-31"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "control": "C02",
+          "text": "Independent validation within the tier's interval: last validation 456 days ago (tier 1 limit 365)"
+        }
+      ]
+    },
+    {
+      "id": "AI-11",
+      "name": "Complaints drafting agent",
+      "owner": "Head of Customer Care",
+      "type": "agent",
+      "use": "customer-service",
+      "autonomy": "suggest",
+      "provider": "P-01",
+      "tier": 2,
+      "tier_reason": "personal data, customers or volume",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "not a listed high-risk use",
+        "role": "provider and deployer",
+        "applies_from": null
+      },
+      "rag": "amber",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C02",
+          "name": "Independent validation within the tier's interval",
+          "status": "ok",
+          "detail": "validated 2026-09-01"
+        },
+        {
+          "control": "C03",
+          "name": "Performance and drift monitoring in place",
+          "status": "ok",
+          "detail": "evidence 2026-11-10"
+        },
+        {
+          "control": "C04",
+          "name": "Human oversight defined for the decision",
+          "status": "ok",
+          "detail": "evidence 2026-09-01"
+        },
+        {
+          "control": "C05",
+          "name": "Kill switch in place and tested",
+          "status": "expired",
+          "detail": "last tested 281 days ago (limit 90)"
+        },
+        {
+          "control": "C06",
+          "name": "Tool permissions least-privilege",
+          "status": "ok",
+          "detail": "every high-impact permission in use"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "ok",
+          "detail": "P-01 in the register"
+        },
+        {
+          "control": "C08",
+          "name": "Exit plan for a provider supporting a critical or important function",
+          "status": "ok",
+          "detail": "exit plan tested 2026-06-15"
+        },
+        {
+          "control": "C11",
+          "name": "Data protection impact assessment",
+          "status": "ok",
+          "detail": "evidence 2026-08-15"
+        },
+        {
+          "control": "C12",
+          "name": "Action log retained and reviewed",
+          "status": "ok",
+          "detail": "evidence 2026-11-18"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "medium",
+          "control": "C05",
+          "text": "Kill switch in place and tested: last tested 281 days ago (limit 90)"
+        }
+      ]
+    },
+    {
+      "id": "AI-12",
+      "name": "Marketing copy generator",
+      "owner": "Head of Marketing",
+      "type": "genai",
+      "use": "marketing",
+      "autonomy": "suggest",
+      "provider": "P-06",
+      "tier": 3,
+      "tier_reason": "internal, no personal data, low volume",
+      "ai_act": {
+        "category": "no specific obligation (proposed)",
+        "basis": "not a listed high-risk use",
+        "role": "deployer",
+        "applies_from": null
+      },
+      "rag": "green",
+      "controls": [
+        {
+          "control": "C01",
+          "name": "Owner and purpose recorded in the inventory",
+          "status": "ok",
+          "detail": "owner recorded"
+        },
+        {
+          "control": "C07",
+          "name": "Provider in the DORA register of information",
+          "status": "missing",
+          "detail": "P-06 not in the register of information"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "low",
+          "control": "C07",
+          "text": "Provider in the DORA register of information: P-06 not in the register of information"
+        }
+      ]
+    }
+  ]
+}
