@@ -1,6 +1,14 @@
 # bank-agent-control-tower
 
+[![checks](https://github.com/flam7791/bank-agent-control-tower/actions/workflows/checks.yml/badge.svg)](https://github.com/flam7791/bank-agent-control-tower/actions/workflows/checks.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 **One view of every AI model, assistant and agent in a bank: risk tier, proposed EU AI Act category, the controls each one owes under model-risk, DORA and data-protection rules, what its agents are allowed to do without a human, which providers it depends on, and the decisions the AI risk committee has to take this month. An agent drafts the committee paper; the committee decides.**
+
+> **Resumen en español.** Un único registro de los modelos, asistentes y agentes de IA de un banco: nivel de riesgo, categoría propuesta del Reglamento de IA de la UE, controles exigidos por la SS1/23 de la PRA, DORA y el RGPD, lo que cada agente puede hacer sin aprobación humana y la concentración en proveedores. Un agente de Claude redacta la nota para el comité de riesgos de IA con cada decisión y sus opciones; el comité decide. Las clasificaciones son propuestas para los servicios jurídicos, no una opinión de cumplimiento.
+
+![The register, provider concentration and committee decisions for the sample bank](docs/img/example-output.png)
+
+*Rendered from the committed example output, synthetic data; see the [full register](reports/example/register.md).*
 
 ## The problem
 
