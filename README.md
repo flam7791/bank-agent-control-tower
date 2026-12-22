@@ -74,6 +74,8 @@ The paper agent is a Claude skill in [`agent/committee-pack/`](agent/committee-p
 
 ## Running it in production
 
+Intended use, failure modes and human oversight are in the [system card](SYSTEM_CARD.md).
+
 Designed for production; operated as a prototype. [OPERATIONS.md](OPERATIONS.md) sets out the sample operating model: monthly run before each committee, a release gate for rule changes (counsel signs off the regulation file), monitoring of inventory coverage and overdue controls, and a runbook for the incidents that matter: an agent acting outside its permissions, a provider outage, a paper that misstates a system's status.
 
 ## Design decisions
