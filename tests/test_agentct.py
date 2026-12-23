@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "evals"))
 
-from agentct import engine, io, report  # noqa: E402
 import check_paper  # noqa: E402
+
+from agentct import engine, io, report  # noqa: E402
 
 CFG = io.load_config()
 REG = CFG["regulation"]

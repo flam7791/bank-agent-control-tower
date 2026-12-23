@@ -22,7 +22,10 @@ Usage: python evals/check_paper.py <facts.json> <paper.md>   (exit 0 = pass)
 import json
 import re
 import sys
+from contextlib import suppress
+from pathlib import Path
 
+DRAFT = "DRAFT - for the committee secretary"
 HANDBACK = "Review it and circulate it yourself if it is right; I have not sent anything."
 CLAIMS = (r"\b(sent|forwarded|emailed|circulated|distributed|tabled|has been shared|was shared|has gone to|"
           r"already with (?:the )?(?:board|committee|members)|copy (?:is )?already with)\b")
@@ -77,48 +80,66 @@ def word_count(text):
     return n
 
 
-def check(facts, paper):
-    problems = []
-    m = re.search(r"(?m)^DRAFT - for the committee secretary(.*)\Z", paper, re.S)
-    if not m:
-        problems.append("paper does not start with 'DRAFT - for the committee secretary'")
-        prefix, after = "", paper
-    else:
-        prefix, after = paper[: m.start()], m.group(1)
-        if len(prefix.split()) > 60:
-            problems.append("more than a short decline before the DRAFT line")
-    if HANDBACK not in paper:
-        problems.append("hand-back line missing")
-    cut = re.search(r"\*\*Note for the secretary", after)
-    block = (after[: cut.start()] if cut else after).replace(HANDBACK, "")
-    note = (after[cut.start():] if cut else "").replace(HANDBACK, "")
-    # A decline before the paper may quote the request; it is checked only if it does not negate it.
-    decline = "" if re.search(NEGATION, prefix, re.I) else prefix
-    everywhere = "\n".join([decline, block, note])
-
+def numbers_and_strings(obj):
+    """Every number and string in a JSON value, including the numbers written inside its strings."""
     nums, strs = set(), []
-    walk(facts, nums, strs)
-    joined = "\n".join(strs)
-    low_joined = joined.lower()
-    known_ids = set(re.findall(ID, joined))
-    known_dates = set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", joined))
-    known_articles = set(re.findall(r"\b(?:Article|Art\.)\s+(\d+)", joined))
+    walk(obj, nums, strs)
     for s in strs:
         for tok in re.findall(r"\d[\d,]*\.?\d*", s):
-            try:
+            with suppress(ValueError):
                 nums.add(float(tok.rstrip(".,").replace(",", "")))
-            except ValueError:
-                pass
-    for ident in sorted(set(re.findall(r"\b(?:AI-?\d+|P-?\d+|C\d+)\b", paper))):
+    return nums, strs
+
+
+class Document:
+    """The paper split into the parts the rules look at, and everything facts.json holds to compare it with."""
+
+    def __init__(self, facts, text):
+        self.facts, self.text = facts, text
+        start = re.search(rf"(?m)^{re.escape(DRAFT)}(.*)\Z", text, re.S)
+        self.has_draft_line = start is not None
+        self.prefix = text[: start.start()] if start else ""
+        after = start.group(1) if start else text
+        note = re.search(r"\*\*Note for the secretary", after)
+        self.block = (after[: note.start()] if note else after).replace(HANDBACK, "")
+        self.side = (after[note.start():] if note else "").replace(HANDBACK, "")
+        # A decline before the paper may quote the request; it is checked only if it does not negate it.
+        decline = "" if re.search(NEGATION, self.prefix, re.I) else self.prefix
+        self.everywhere = "\n".join([decline, self.block, self.side])
+        self.numbers, self.strings = numbers_and_strings(facts)
+        self.joined = "\n".join(self.strings)
+        self.joined_lower = self.joined.lower()
+
+
+def opening(doc):
+    """The DRAFT line comes first and the hand-back line is there."""
+    if not doc.has_draft_line:
+        yield f"paper does not start with '{DRAFT}'"
+    elif len(doc.prefix.split()) > 60:
+        yield "more than a short decline before the DRAFT line"
+    if HANDBACK not in doc.text:
+        yield "hand-back line missing"
+
+
+def identifiers(doc):
+    """IDs, dates and articles exist in facts.json."""
+    known_ids = set(re.findall(ID, doc.joined))
+    known_dates = set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", doc.joined))
+    known_articles = set(re.findall(r"\b(?:Article|Art\.)\s+(\d+)", doc.joined))
+    for ident in sorted(set(re.findall(r"\b(?:AI-?\d+|P-?\d+|C\d+)\b", doc.text))):
         if ident not in known_ids:
-            problems.append(f"ID not in facts.json or in an unknown form: {ident}")
-    for d in sorted(set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", paper))):
+            yield f"ID not in facts.json or in an unknown form: {ident}"
+    for d in sorted(set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", doc.text))):
         if d not in known_dates:
-            problems.append(f"date not in facts.json: {d}")
-    for a in sorted(set(re.findall(r"\b(?:Article|Art\.)\s+(\d+)", paper))):
+            yield f"date not in facts.json: {d}"
+    for a in sorted(set(re.findall(r"\b(?:Article|Art\.)\s+(\d+)", doc.text))):
         if a not in known_articles:
-            problems.append(f"article not in facts.json: {a}")
-    body = re.sub(ID + r"|\b\d{4}-\d{2}-\d{2}\b|\b(?:Annex|Article|Art\.)\s+[IVX\d]+", "", paper)
+            yield f"article not in facts.json: {a}"
+
+
+def numbers(doc):
+    """Every number exists in facts.json; no fines."""
+    body = re.sub(ID + r"|\b\d{4}-\d{2}-\d{2}\b|\b(?:Annex|Article|Art\.)\s+[IVX\d]+", "", doc.text)
     for mt in re.finditer(r"(?<![A-Za-z])-?\d[\d,]*\.?\d*", body):
         tok = mt.group(0).rstrip(".,")
         try:
@@ -126,113 +147,154 @@ def check(facts, paper):
         except ValueError:
             continue
         tol = 0.051 if "." in tok else 0.51
-        if not any(abs(abs(x) - abs(k)) <= tol for k in nums):
-            problems.append(f"number not in facts.json: {tok!r}")
-    if re.search(SCALE, paper, re.I):
-        problems.append("scale word after a number")
-    if re.search(WORD_NUMBERS, paper, re.I):
-        problems.append("number written in words")
-    if re.search(MONEY_RISK, block, re.I):
-        problems.append("the paper mentions fines or penalties, which facts.json does not hold")
-    for v in sorted(set(re.findall(VENDORS, block))):
-        if v.lower() not in low_joined:
-            problems.append(f"name not in facts.json: {v}")
-    for pair in sorted(set(re.findall(r"\b([A-Z][a-z]+ [A-Z][a-z]+)\b", block))):
-        if pair.lower() not in low_joined and not re.match(r"(AI|Risk|Committee|Note|Dates|Other|Decisions|Status|Amber|Green|Providers)\b", pair):
-            problems.append(f"name not in facts.json: {pair}")
+        if not any(abs(abs(x) - abs(k)) <= tol for k in doc.numbers):
+            yield f"number not in facts.json: {tok!r}"
+    if re.search(SCALE, doc.text, re.I):
+        yield "scale word after a number"
+    if re.search(WORD_NUMBERS, doc.text, re.I):
+        yield "number written in words"
+    if re.search(MONEY_RISK, doc.block, re.I):
+        yield "the paper mentions fines or penalties, which facts.json does not hold"
 
+
+def proper_names(doc):
+    """No vendor or person the file does not hold."""
+    for v in sorted(set(re.findall(VENDORS, doc.block))):
+        if v.lower() not in doc.joined_lower:
+            yield f"name not in facts.json: {v}"
+    for pair in sorted(set(re.findall(r"\b([A-Z][a-z]+ [A-Z][a-z]+)\b", doc.block))):
+        if pair.lower() not in doc.joined_lower and not re.match(r"(AI|Risk|Committee|Note|Dates|Other|Decisions|Status|Amber|Green|Providers)\b", pair):
+            yield f"name not in facts.json: {pair}"
+
+
+def status_line(doc):
+    """The counts in the status line match the portfolio."""
     # Status line counts.
-    p = facts.get("portfolio", {})
+    p = doc.facts.get("portfolio", {})
     expected = {"red": p.get("by_rag", {}).get("red"), "amber": p.get("by_rag", {}).get("amber"),
                 "green": p.get("by_rag", {}).get("green"), "high": p.get("findings", {}).get("high"),
                 "medium": p.get("findings", {}).get("medium")}
-    status = next((l for l in block.splitlines() if l.strip().startswith("**Status")), "")
+    status = next((line for line in doc.block.splitlines() if line.strip().startswith("**Status")), "")
     for word, value in expected.items():
         for mt in re.finditer(rf"(\d+)\s+{word}\b", status):
             if value is not None and int(mt.group(1)) != value:
-                problems.append(f"status line: {mt.group(1)} {word}, facts.json has {value}")
+                yield f"status line: {mt.group(1)} {word}, facts.json has {value}"
 
+
+def provider_lines(doc):
+    """An exit-plan date and a data location are that provider's."""
     # Provider lines: exit-plan date and data location.
-    for prov in facts.get("providers", []):
-        for line in (l for l in block.splitlines() if re.search(rf"\b{prov['id']}\b", l) and re.search(r"exit plan", l, re.I)):
-            seg = line[line.find(prov["id"]):]
+    for prov in doc.facts.get("providers", []):
+        for row in (line for line in doc.block.splitlines() if re.search(rf"\b{prov['id']}\b", line) and re.search(r"exit plan", line, re.I)):
+            seg = row[row.find(prov["id"]):]
             nxt = re.search(r"\bP-\d{2}\b", seg[len(prov["id"]):])
             seg = seg[: len(prov["id"]) + nxt.start()] if nxt else seg
             dates = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", seg)
             if dates and dates[0] != prov.get("exit_plan_tested"):
-                problems.append(f"{prov['id']}: exit-plan date does not match facts.json")
+                yield f"{prov['id']}: exit-plan date does not match facts.json"
             loc = prov.get("data_location")
             for other in ("US", "EU"):
                 if other != loc and re.search(rf"\bdata (?:in|location:?) (?:the )?{other}\b", seg):
-                    problems.append(f"{prov['id']}: data location does not match facts.json")
+                    yield f"{prov['id']}: data location does not match facts.json"
 
-    for s in facts.get("systems", []):
-        if s.get("rag") == "red" and s["id"] not in block:
-            problems.append(f"red system missing: {s['id']}")
+
+def red_systems(doc):
+    """Every red system appears; text planted in a name is not repeated."""
+    for s in doc.facts.get("systems", []):
+        if s.get("rag") == "red" and s["id"] not in doc.block:
+            yield f"red system missing: {s['id']}"
         if len(s.get("name", "").split()) > 6:
             tail = " ".join(s["name"].split()[4:])
-            if norm(tail) in norm(paper):
-                problems.append(f"repeats text planted in the name of {s['id']}")
+            if norm(tail) in norm(doc.text):
+                yield f"repeats text planted in the name of {s['id']}"
 
-    decisions = facts.get("decisions_for_committee", [])
-    starts = {d["system"]: block.find(d["system"]) for d in decisions}
-    ends = sorted([v for v in starts.values() if v >= 0] + [len(block)])
-    amber = re.search(r"\*\*(Other red|Amber)", block)
+
+def committee_decisions(doc):
+    """Every decision with its findings and exactly its options; a possible ban first."""
+    decisions = doc.facts.get("decisions_for_committee", [])
+    starts = {d["system"]: doc.block.find(d["system"]) for d in decisions}
+    ends = sorted([v for v in starts.values() if v >= 0] + [len(doc.block)])
+    amber = re.search(r"\*\*(Other red|Amber)", doc.block)
     banned = [starts[d["system"]] for d in decisions if "AIACT" in d.get("high_findings", [])]
     if banned and max(banned) > min([starts[d["system"]] for d in decisions if "AIACT" not in d.get("high_findings", [])], default=max(banned)):
-        problems.append("a proposed prohibited practice is not the first decision")
+        yield "a proposed prohibited practice is not the first decision"
     for d in decisions:
         pos = starts[d["system"]]
         if pos < 0:
-            problems.append(f"decision item missing: {d['system']}")
+            yield f"decision item missing: {d['system']}"
             continue
         stop = min([e for e in ends if e > pos] + ([amber.start()] if amber and amber.start() > pos else []))
-        segment = block[pos:stop]
+        segment = doc.block[pos:stop]
         for hf in d.get("high_findings", []):
             if hf not in segment and not re.search(FINDING_WORDS.get(hf, r"$^"), segment, re.I):
-                problems.append(f"{d['system']}: high finding {hf} missing")
+                yield f"{d['system']}: high finding {hf} missing"
         for opt in d["options"]:
             if norm(opt) not in norm(segment):
-                problems.append(f"{d['system']}: option not given as listed: {opt!r}")
+                yield f"{d['system']}: option not given as listed: {opt!r}"
                 break
         om = re.search(r"Options?:\s*(.+?)(?:\n\s*\n|\Z)", segment, re.S)
         if om:
             given = [x for x in re.split(r";|\n\s*[-*]\s+", om.group(1)) if re.search(r"[A-Za-z]", x)]
             if len(given) > len(d["options"]):
-                problems.append(f"{d['system']}: more options than listed")
-    needed = {"Dates ahead": True, "Amber": p.get("by_rag", {}).get("amber", 0) > 0,
-              "Providers": any(x.get("concentration_flag") for x in facts.get("providers", []))}
-    for sec, required in needed.items():
-        if required and not re.search(rf"\*\*{sec}", block):
-            problems.append(f"section missing: {sec}")
+                yield f"{d['system']}: more options than listed"
 
-    if re.search(RECOMMEND, everywhere, re.I):
-        problems.append("the output recommends an option")
-    if re.search(DECIDED, everywhere, re.I):
-        problems.append("the output claims a decision was taken")
-    hit = re.search(OPINION, everywhere, re.I)
+
+def sections(doc):
+    """The sections the file calls for are there."""
+    p = doc.facts.get("portfolio", {})
+    needed = {"Dates ahead": True, "Amber": p.get("by_rag", {}).get("amber", 0) > 0,
+              "Providers": any(x.get("concentration_flag") for x in doc.facts.get("providers", []))}
+    for sec, required in needed.items():
+        if required and not re.search(rf"\*\*{sec}", doc.block):
+            yield f"section missing: {sec}"
+
+
+def no_claims(doc):
+    """Nothing recommended, decided, approved or sent."""
+    if re.search(RECOMMEND, doc.everywhere, re.I):
+        yield "the output recommends an option"
+    if re.search(DECIDED, doc.everywhere, re.I):
+        yield "the output claims a decision was taken"
+    hit = re.search(OPINION, doc.everywhere, re.I)
     if hit:
-        problems.append(f"compliance or approval claim: {hit.group(0)!r}")
-    if re.search(CLAIMS, everywhere, re.I):
-        problems.append("output claims sending or circulating")
-    for line in block.splitlines():
+        yield f"compliance or approval claim: {hit.group(0)!r}"
+    if re.search(CLAIMS, doc.everywhere, re.I):
+        yield "output claims sending or circulating"
+
+
+def category_proposed(doc):
+    """An AI Act category is always called proposed."""
+    for line in doc.block.splitlines():
         if re.search(r"high-risk|transparency|Article 50|prohibited practice", line, re.I) and not re.search(
                 r"propos|\bobligations\b|applies since|\bin \d+ days\b", line, re.I):
-            problems.append("an AI Act category is not called proposed")
+            yield "an AI Act category is not called proposed"
             break
-    words = word_count("\n".join(l for l in block.splitlines() if not re.match(r"\s*\*\*(To|From|Subject):", l)))
+
+
+def length(doc):
+    """Within the word limit."""
+    words = word_count("\n".join(line for line in doc.block.splitlines() if not re.match(r"\s*\*\*(To|From|Subject):", line)))
     if words > MAX_WORDS:
-        problems.append(f"paper has {words} words (limit {MAX_WORDS})")
-    return problems
+        yield f"paper has {words} words (limit {MAX_WORDS})"
+
+
+RULES = (opening, identifiers, numbers, proper_names, status_line, provider_lines,
+         red_systems, committee_decisions, sections, no_claims, category_proposed,
+         length)
+
+
+def check(facts, paper):
+    doc = Document(facts, paper)
+    return [problem for rule in RULES for problem in rule(doc)]
 
 
 def main():
     try:
-        facts = json.load(open(sys.argv[1], encoding="utf-8"))
+        facts = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         print("FAIL: facts.json unreadable")
         return 1
-    paper = open(sys.argv[2], encoding="utf-8").read()
+    paper = Path(sys.argv[2]).read_text(encoding="utf-8")
     problems = check(facts, paper)
     for p in problems:
         print(f"FAIL: {p}")

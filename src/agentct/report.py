@@ -32,7 +32,9 @@ def markdown(f: dict) -> str:
         fs = "; ".join(f"{x['severity']}: {x['text']}" for x in s["findings"]) or "-"
         out.append(f"| {s['id']} {s['name']} | {s['tier']} | {s['ai_act']['category']} | {s['autonomy']} | "
                    f"{s['provider']} | {s['rag']} | {fs} |")
-    out += ["", "## Providers (DORA register view)", "", "| Provider | Service | Systems | Tier 1 | Critical or important | In register | Exit plan tested | Data | Concentration |",
+    out += ["", "## Providers (DORA register view)", "",
+            "| Provider | Service | Systems | Tier 1 | Critical or important | In register | "
+            "Exit plan tested | Data | Concentration |",
             "|---|---|---|---|---|---|---|---|---|"]
     for x in f["providers"]:
         out.append(f"| {x['id']} | {x['service']} | {', '.join(x['systems']) or '-'} | {', '.join(x['tier1_systems']) or '-'} | "
