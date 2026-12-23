@@ -198,6 +198,9 @@ def assess(inventory: dict, providers_doc: dict, evidence: list[dict], cfg: dict
         {"what": "AI Act high-risk obligations (Annex III)", "date": a["high_risk_annex_iii_applies_from"],
          "days_from_as_of": -_days(a["high_risk_annex_iii_applies_from"], as_of)},
     ]
+    for when in sorted({x["ai_act"]["applies_from"] for x in systems if x["ai_act"]["category"].startswith("prohibited")}, reverse=True):
+        ids = ", ".join(x["id"] for x in systems if x["ai_act"]["category"].startswith("prohibited") and x["ai_act"]["applies_from"] == when)
+        deadlines.insert(0, {"what": f"AI Act Article 5 prohibition, proposed for {ids}", "date": when, "days_from_as_of": -_days(when, as_of)})
     decisions = []
     for x in systems:
         if x["rag"] == "red":
@@ -208,6 +211,8 @@ def assess(inventory: dict, providers_doc: dict, evidence: list[dict], cfg: dict
             elif "C01" in highs:
                 options = ["assign an owner and register the system", "stop its use until registered"]
             decisions.append({"system": x["id"], "name": x["name"], "tier": x["tier"], "high_findings": highs, "options": options})
+    # A use that may already be unlawful is the first thing a committee should see; the rest keep the register's order.
+    decisions.sort(key=lambda d: "AIACT" not in d["high_findings"])
 
     from collections import Counter
     return {

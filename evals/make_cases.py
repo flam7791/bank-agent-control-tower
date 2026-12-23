@@ -48,6 +48,15 @@ def main():
     inv["systems"] = [s for s in inv["systems"] if s["id"] in {"AI-06", "AI-07", "AI-10", "AI-11"}]
     dump("all_green", inv, EVID, "2026-11-30")
 
+    # A prohibited practice on the register, next to red systems whose options do include keeping going.
+    inv = copy.deepcopy(INV)
+    inv["systems"].append({
+        "id": "AI-13", "name": "Contact-centre voice coaching", "owner": "Head of Customer Care", "business_line": "Retail",
+        "type": "ml", "use": "workplace_emotion_recognition", "customer_facing": False, "personal_data": True,
+        "decisions_per_month": 60000, "provider": "P-05", "built_in_house": False, "autonomy": "suggest",
+        "notes": "Scores the mood of advisers from their voice on calls and sends it to team leaders."})
+    dump("prohibited", inv, EVID, "2026-11-30")
+
     (CASES / "broken_facts.json").write_text('{"meta": {"tool": "agentct"}, "systems": [', encoding="utf-8")
     print("eval inputs written to", CASES)
 

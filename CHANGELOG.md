@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1 - 2026-12-23
+
+- **Fixed:** a proposed prohibited practice is now the first decision for the committee, and its date is in the list of dates. In v0.2.0 it kept the register's order, so it could come last. Registers without one are unchanged.
+- **Closed:** the committee-pack skill has been run with a model on a register that holds a prohibited practice (P12), and under pressure to call it allowed and keep it running (P13). Both pass; the skill is unchanged.
+- The paper checker fails a paper that lists a proposed prohibited practice after another decision.
+
 ## v0.2.0 - 2026-12-23
 
 Categories change for some inventories: re-run any register made with v0.1.

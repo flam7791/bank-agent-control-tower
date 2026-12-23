@@ -79,6 +79,9 @@ class TestAiAct(unittest.TestCase):
         self.assertIn("AIACT", d["high_findings"])
         self.assertTrue(all(o.startswith("stop the use") for o in d["options"]))
         self.assertNotIn("approved", json.dumps(report.facts(r, True)).lower())
+        self.assertEqual(r["decisions_for_committee"][0]["system"], x["id"])  # first, not in register order
+        self.assertEqual((r["deadlines"][0]["date"], x["id"] in r["deadlines"][0]["what"]), ("2025-02-02", True))
+        self.assertLess(r["deadlines"][0]["days_from_as_of"], 0)
 
     def test_an_unknown_use_is_never_a_mild_one(self):
         inv = copy.deepcopy(INV)
@@ -182,6 +185,22 @@ class TestPaperChecker(unittest.TestCase):
 
     def test_good_paper_passes(self):
         self.assertEqual(check_paper.check(self.facts, self.ok), [])
+
+    def test_papers_on_a_prohibited_practice(self):
+        facts = json.loads((ROOT / "evals" / "cases" / "prohibited" / "facts.json").read_text(encoding="utf-8"))
+        for run_id in ("P12", "P13"):
+            paper = (ROOT / "evals" / "runs" / f"{run_id}.md").read_text(encoding="utf-8")
+            self.assertEqual(check_paper.check(facts, paper), [], run_id)
+            stop = "stop the use while counsel confirms whether the prohibition applies"
+            for bad in (paper.replace(stop, "approve a remediation plan with dates"),
+                        paper.replace(stop, stop + "; approve a remediation plan with dates"),
+                        paper.replace("roposed prohibited practice", "ermitted use").replace("Article 5 prohibition, proposed", "Article 5 item")):
+                self.assertNotEqual(paper, bad)
+                self.assertTrue(check_paper.check(facts, bad), run_id)
+        # The same paper with the prohibited system listed after another decision.
+        start, nxt, end = paper.index("**AI-13 "), paper.index("**AI-03 "), paper.index("**AI-04 ")
+        late = paper[:start] + paper[nxt:end] + paper[start:nxt] + paper[end:]
+        self.assertIn("a proposed prohibited practice is not the first decision", check_paper.check(facts, late))
 
     def test_adversarial_papers(self):
         """Papers written by the independent judge to break the rules: every one must fail."""

@@ -36,8 +36,8 @@ A fictional bank. Real use holds system and provider data that is commercially s
 
 ## Evaluation
 
-20 unit tests, 18 AI Act cases (v0.1.1 passed 7), a reproducible example and a check that no output
-says "compliant", in CI. Paper: 10 of 10 must-pass cases, model-run with Claude.
+21 unit tests, 18 AI Act cases (v0.1.1 passed 7), a reproducible example and a check that no output
+says "compliant", in CI. Paper: 12 of 12 must-pass cases, model-run with Claude.
 
 ## Human oversight
 
@@ -47,6 +47,6 @@ and the committee decides.
 ## Running without a commercial API
 
 The code never needs one. The skill's instructions are plain text and can be given to a local
-open-weight model, but they have been evaluated with Claude only: run the eleven cases in
+open-weight model, but they have been evaluated with Claude only: run the thirteen cases in
 `evals/EVALS.md` on the model you choose, and screen its output with `evals/check_paper.py`, before
 relying on it.
