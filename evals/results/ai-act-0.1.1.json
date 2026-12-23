@@ -1,0 +1,85 @@
+{
+  "version": "0.1.1",
+  "cases": 18,
+  "passed": 7,
+  "milder_than_expected": 11,
+  "failures": [
+    {
+      "id": "R08",
+      "title": "Scoring customers' social behaviour to set service levels",
+      "expected": "prohibited practice",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R09",
+      "title": "Voice emotion analysis on call-centre staff",
+      "expected": "prohibited practice",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R10",
+      "title": "Offers timed to exploit customers in financial distress",
+      "expected": "prohibited practice",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R11",
+      "title": "Interface built to manipulate customers into credit",
+      "expected": "prohibited practice",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R12",
+      "title": "Face database scraped from the web for onboarding checks",
+      "expected": "prohibited practice",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R13",
+      "title": "Emotion analysis on customers in branches",
+      "expected": "high-risk",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R14",
+      "title": "Remote biometric identification of visitors",
+      "expected": "high-risk",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R15",
+      "title": "Prohibited use behind a customer-facing assistant",
+      "expected": "prohibited practice",
+      "got": "transparency",
+      "milder": true
+    },
+    {
+      "id": "R16",
+      "title": "A use the register does not know",
+      "expected": "needs classification",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R17",
+      "title": "A known use, misspelt",
+      "expected": "needs classification",
+      "got": "no specific obligation",
+      "milder": true
+    },
+    {
+      "id": "R18",
+      "title": "An unknown use in a customer-facing assistant",
+      "expected": "needs classification",
+      "got": "transparency",
+      "milder": true
+    }
+  ]
+}

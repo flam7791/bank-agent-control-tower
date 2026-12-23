@@ -69,6 +69,29 @@ class TestAiAct(unittest.TestCase):
         self.assertEqual(a["role"], "provider and deployer")
         self.assertIn("50(1)", a["basis"])
 
+    def test_a_prohibited_use_is_red_and_the_committee_can_only_stop_it(self):
+        inv = copy.deepcopy(INV)
+        inv["systems"][6]["use"] = "workplace_emotion_recognition"
+        r = run(inv=inv)
+        x = by_id(r)[inv["systems"][6]["id"]]
+        self.assertEqual((x["tier"], x["rag"], x["ai_act"]["category"]), (1, "red", "prohibited practice (proposed)"))
+        d = next(d for d in r["decisions_for_committee"] if d["system"] == x["id"])
+        self.assertIn("AIACT", d["high_findings"])
+        self.assertTrue(all(o.startswith("stop the use") for o in d["options"]))
+        self.assertNotIn("approved", json.dumps(report.facts(r, True)).lower())
+
+    def test_an_unknown_use_is_never_a_mild_one(self):
+        inv = copy.deepcopy(INV)
+        inv["systems"][6]["use"] = "credit-scoring"
+        x = by_id(run(inv=inv))[inv["systems"][6]["id"]]
+        self.assertEqual(x["ai_act"]["category"], "needs classification (proposed)")
+        self.assertEqual(x["rag"], "amber")
+        self.assertNotIn("credit-scoring", x["findings"][0]["text"])  # free text is never quoted
+
+    def test_every_use_in_the_sample_is_known(self):
+        for x in run()["systems"]:
+            self.assertFalse(x["ai_act"]["category"].startswith("needs"), x["id"])
+
     def test_no_output_ever_says_compliant(self):
         text = json.dumps(report.facts(run(), True)).lower()
         for word in ("compliant", "certified", "approved"):

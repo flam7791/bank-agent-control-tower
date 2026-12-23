@@ -12,6 +12,8 @@ jobs:
           python-version: "3.12"
       - name: Unit tests (tiers, AI Act proposals, controls, agents, providers, paper checker)
         run: python -m unittest discover -s tests -v
+      - name: AI Act categories (gate, 18 cases written from the Act)
+        run: python evals/run_ai_act.py
       - name: Inventory is valid
         run: PYTHONPATH=src python -m agentct validate --inventory data/sample/inventory.json
       - name: Example output is reproducible

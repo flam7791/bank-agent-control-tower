@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0 - 2026-12-23
+
+Categories change for some inventories: re-run any register made with v0.1.
+
+- **Fixed:** a use the register does not know, or a misspelt one, gets "needs classification" and an amber finding. It was reported as "no specific obligation", the mildest answer.
+- **Added:** six prohibited practices (Article 5). They make a system red, tier 1, and give the committee two options, both of which stop the use.
+- **Added:** customer emotion recognition and remote biometric identification as high-risk uses (Annex III point 1).
+- **Added:** 18 cases written from the Act, run in CI, with the v0.1.1 result (7 of 18) recorded.
+- The committee-pack skill is unchanged. It has not been re-run with a model on a paper that holds a prohibited practice; case P12 in `evals/EVALS.md` is open.
+
 ## v0.1.1 - 2026-12-22
 
 No behaviour change.

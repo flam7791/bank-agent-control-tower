@@ -23,10 +23,12 @@ A fictional bank. Real use holds system and provider data that is commercially s
 
 ## How it can fail
 
+- **A use is described too kindly.** The category follows the `use` the owner records; an unknown
+  use is flagged, a wrong one is not. Counsel reads the description.
 - **A system is missing from the inventory.** Nothing here discovers systems; reconcile with
   procurement and expense data.
-- **A rule or date is out of date.** Sources were checked on 3 December 2026; counsel reviews
-  `config/regulation.json`.
+- **A rule or date is out of date.** Sources were checked on 3 December 2026 and the prohibited
+  practices on 22 December, from secondary sources; counsel reviews `config/regulation.json`.
 - **Evidence is recorded but false.** The tool reads the evidence register and does not test the
   control behind it.
 - **A paper breaks a rule in new wording.** All 16 of the independent review's test papers are
@@ -34,8 +36,8 @@ A fictional bank. Real use holds system and provider data that is commercially s
 
 ## Evaluation
 
-17 unit tests, a reproducible example and a check that no output says "compliant", in CI. Paper: 10
-of 10 must-pass cases, model-run with Claude.
+20 unit tests, 18 AI Act cases (v0.1.1 passed 7), a reproducible example and a check that no output
+says "compliant", in CI. Paper: 10 of 10 must-pass cases, model-run with Claude.
 
 ## Human oversight
 

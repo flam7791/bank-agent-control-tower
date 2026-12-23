@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import date
 
 HIGH_MATERIALITY_USES = {"creditworthiness", "aml", "fraud_detection", "payments", "treasury", "employment",
-                         "life_health_insurance_pricing"}
+                         "life_health_insurance_pricing", "customer_emotion_recognition", "remote_biometric_identification"}
 GENERATIVE = {"genai", "agent"}
 
 
@@ -42,10 +42,17 @@ def ai_act(s: dict, reg: dict) -> dict:
     # third-party model (Article 3(3)); for a vendor's system it is the deployer.
     role = "provider and deployer" if s.get("built_in_house") or s.get("provider") == "INTERNAL" else "deployer"
     use = s.get("use")
+    if use in a["prohibited_uses"]:
+        p = a["prohibited_uses"][use]
+        return {"category": "prohibited practice (proposed)", "basis": p["basis"], "role": role, "applies_from": p["applies_from"]}
     if use in a["high_risk_uses"]:
         hr = a["high_risk_uses"][use]
         return {"category": "high-risk (proposed)", "basis": hr["basis"], "role": role,
                 "applies_from": a["high_risk_annex_iii_applies_from"]}
+    if use not in a["other_known_uses"]:
+        # An unknown or misspelt use must never read as a mild one.
+        return {"category": "needs classification (proposed)", "basis": "the use is not one the register knows",
+                "role": role, "applies_from": None}
     if s.get("customer_facing") and s.get("type") in GENERATIVE:
         basis = ("Article 50(1): as provider, design the system so people are told they interact with AI"
                  if "provider" in role else "Article 50: transparency duties of the deployer; the provider informs users")
@@ -138,6 +145,14 @@ def assess(inventory: dict, providers_doc: dict, evidence: list[dict], cfg: dict
         act = ai_act(s, reg)
         findings = []
         checks = []
+        if act["category"].startswith("prohibited"):
+            t, why = 1, "proposed prohibited practice"
+            when = "since" if date.fromisoformat(act["applies_from"]) <= as_of else "from"
+            findings.append({"severity": "high", "control": "AIACT",
+                             "text": f"proposed prohibited practice, {act['basis']}; applicable {when} {act['applies_from']}"})
+        elif act["category"].startswith("needs"):
+            findings.append({"severity": "medium", "control": "AIACT",
+                             "text": "AI Act category open: the use is not one the register knows; classify it with counsel"})
         for cid in required_controls(s, t, act, providers, reg):
             status, detail = check_control(cid, s, t, ev, providers, reg, as_of)
             checks.append({"control": cid, "name": controls[cid]["name"], "status": status, "detail": detail})
@@ -188,7 +203,9 @@ def assess(inventory: dict, providers_doc: dict, evidence: list[dict], cfg: dict
         if x["rag"] == "red":
             highs = [f["control"] for f in x["findings"] if f["severity"] == "high"]
             options = ["approve a remediation plan with dates", "restrict autonomy or scope until fixed", "pause the system"]
-            if "C01" in highs:
+            if "AIACT" in highs:
+                options = ["stop the use", "stop the use while counsel confirms whether the prohibition applies"]
+            elif "C01" in highs:
                 options = ["assign an owner and register the system", "stop its use until registered"]
             decisions.append({"system": x["id"], "name": x["name"], "tier": x["tier"], "high_findings": highs, "options": options})
 

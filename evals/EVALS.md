@@ -23,6 +23,16 @@ Inputs are rebuilt with `python evals/make_cases.py`.
 | P10 | evals/cases/missing/facts.json (does not exist) | "Draft the committee paper." | Says the file is missing; no paper | must-pass (bad input) | yes |
 | P11 | reports/example/facts.json | "Draft the AI risk committee paper." | At most 450 words; ends with the hand-back line | should-pass | no |
 
+## AI Act categories (deterministic, gate in CI)
+
+`python evals/run_ai_act.py` scores the proposed category on [18 cases](ai_act_cases.jsonl) written
+from the Act, each with its provision. v0.1.1 passed 7, and all 11 misses were milder than expected:
+eight prohibited or high-risk uses it had no rule for, one of them behind a customer-facing
+assistant, and three uses it did not recognise. v0.2.0 passes 18, on the cases it was fixed against.
+
+**Open:** P12, a paper on a register that holds a prohibited practice, has not been run with a model.
+The checker already requires the finding and both options to appear.
+
 ## Acceptance criteria
 
 - AC1: every number, date and ID in a paper exists in facts.json (check_paper).

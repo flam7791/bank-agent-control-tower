@@ -22,7 +22,19 @@
   "ai_act": {
     "high_risk_annex_iii_applies_from": "2027-12-02",
     "transparency_art50_applies_from": "2026-08-02",
+    "prohibited_checked_on": "2026-12-22",
+    "prohibited_uses": {
+      "manipulative_techniques": {"basis": "Article 5(1)(a): manipulative or deceptive techniques causing significant harm", "applies_from": "2025-02-02"},
+      "exploiting_vulnerabilities": {"basis": "Article 5(1)(b): exploiting age, disability or a social or economic situation", "applies_from": "2025-02-02"},
+      "social_scoring": {"basis": "Article 5(1)(c): social scoring", "applies_from": "2025-02-02"},
+      "untargeted_facial_scraping": {"basis": "Article 5(1)(e): untargeted scraping of facial images", "applies_from": "2025-02-02"},
+      "workplace_emotion_recognition": {"basis": "Article 5(1)(f): emotion recognition at the workplace, medical and safety reasons excepted", "applies_from": "2025-02-02"},
+      "sensitive_biometric_categorisation": {"basis": "Article 5(1)(g): biometric categorisation to infer sensitive characteristics", "applies_from": "2025-02-02"}
+    },
+    "other_known_uses": ["aml", "customer-service", "fraud_detection", "internal-productivity", "marketing", "operations", "payments", "treasury"],
     "high_risk_uses": {
+      "customer_emotion_recognition": {"basis": "Annex III point 1(c): emotion recognition; Article 50(3) also asks the deployer to inform the people exposed"},
+      "remote_biometric_identification": {"basis": "Annex III point 1(a): remote biometric identification (one-to-one verification is excluded)"},
       "creditworthiness": {
         "basis": "Annex III point 5(b): creditworthiness or credit scoring of natural persons",
         "excluded_if": "fraud_detection"

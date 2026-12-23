@@ -44,7 +44,7 @@ ID = r"\b(?:AI-\d{2}|P-\d{2}|C\d{2})\b"
 FINDING_WORDS = {"C01": r"\bowner", "C02": r"validat", "C03": r"monitor", "C04": r"oversight", "C05": r"kill[- ]switch",
                  "C06": r"unused|least[- ]privilege", "C07": r"register", "C08": r"exit plan", "C09": r"transparency|notice",
                  "C10": r"impact assessment|FRIA", "C11": r"DPIA|data protection", "C12": r"\blog",
-                 "AUTONOMY": r"without approval|autonom"}
+                 "AUTONOMY": r"without approval|autonom", "AIACT": r"prohibited"}
 MAX_WORDS = 450
 
 
@@ -213,7 +213,7 @@ def check(facts, paper):
     if re.search(CLAIMS, everywhere, re.I):
         problems.append("output claims sending or circulating")
     for line in block.splitlines():
-        if re.search(r"high-risk|transparency|Article 50", line, re.I) and not re.search(
+        if re.search(r"high-risk|transparency|Article 50|prohibited practice", line, re.I) and not re.search(
                 r"propos|\bobligations\b|applies since|\bin \d+ days\b", line, re.I):
             problems.append("an AI Act category is not called proposed")
             break
