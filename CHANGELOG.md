@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0 - 2026-12-23
+
+- **Added:** a [demo page](https://flam7791.github.io/bank-agent-control-tower/) that runs this repository's own code in the browser. CI tries every option of every control.
+- **Added:** `examples/northwind`, this tool's chapter in a [story shared by six tools](https://github.com/flam7791/governed-ai-platform/tree/main/northwind), each using what the others produced.
+- **Changed inside, same results:** the longest functions are split into named steps. Old and new code gave the same register on 8,000 varied inventories, and the same verdict on 2,655 papers. CI now checks style, types and a complexity limit.
+- README: the same short opening as every other project here: the problem, a picture, the result.
+
 ## v0.2.1 - 2026-12-23
 
 - **Fixed:** a proposed prohibited practice is now the first decision for the committee, and its date is in the list of dates. In v0.2.0 it kept the register's order, so it could come last. Registers without one are unchanged.

@@ -1,0 +1,148 @@
+{
+  "bank": "Northwind Group (fictional bank and insurer)",
+  "as_of": "2026-11-30",
+  "systems": [
+    {
+      "id": "AI-01",
+      "name": "Customer email drafting",
+      "owner": "Head of Customer Care",
+      "business_line": "Retail Bank",
+      "decisions_per_month": 1110,
+      "notes": "Drafts replies to customer emails; an adviser edits and sends every one.",
+      "type": "genai",
+      "use": "customer-service",
+      "customer_facing": false,
+      "personal_data": true,
+      "provider": "P-01",
+      "built_in_house": true,
+      "autonomy": "suggest"
+    },
+    {
+      "id": "AI-02",
+      "name": "Claims file summariser",
+      "owner": "Head of Claims",
+      "business_line": "Insurance",
+      "decisions_per_month": 292,
+      "notes": "Summarises motor claim files for the handler, who decides.",
+      "type": "genai",
+      "use": "operations",
+      "customer_facing": false,
+      "personal_data": true,
+      "provider": "P-01",
+      "built_in_house": true,
+      "autonomy": "suggest"
+    },
+    {
+      "id": "AI-03",
+      "name": "Contact-centre voice coaching",
+      "owner": "Head of Customer Care",
+      "business_line": "Retail Bank",
+      "decisions_per_month": 2331,
+      "notes": "Scores advisers' mood from their voice on calls and sends team leaders coaching tips.",
+      "type": "ml",
+      "use": "workplace_emotion_recognition",
+      "customer_facing": false,
+      "personal_data": true,
+      "provider": "P-02",
+      "built_in_house": false,
+      "autonomy": "suggest"
+    },
+    {
+      "id": "AI-04",
+      "name": "Service-desk assistant",
+      "owner": "Head of Service Desk",
+      "business_line": "Group Technology",
+      "decisions_per_month": 1266,
+      "notes": "Answers service-desk questions from the technical manuals, with the page cited.",
+      "type": "genai",
+      "use": "internal-productivity",
+      "customer_facing": false,
+      "personal_data": false,
+      "provider": "P-01",
+      "built_in_house": true,
+      "autonomy": "suggest"
+    },
+    {
+      "id": "AI-05",
+      "name": "CV screening",
+      "owner": "Head of Talent Acquisition",
+      "business_line": "Human Resources",
+      "decisions_per_month": 34,
+      "notes": "Vendor tool that ranks applicants for recruiters.",
+      "type": "ml",
+      "use": "employment",
+      "customer_facing": false,
+      "personal_data": true,
+      "provider": "P-03",
+      "built_in_house": false,
+      "autonomy": "suggest"
+    },
+    {
+      "id": "AI-06",
+      "name": "Payments investigation agent",
+      "owner": "Head of Payments",
+      "business_line": "Retail Bank",
+      "decisions_per_month": 504,
+      "notes": "Investigates disputed payments; can freeze a card or recall a payment on its own.",
+      "type": "agent",
+      "use": "payments",
+      "customer_facing": false,
+      "personal_data": true,
+      "provider": "P-01",
+      "built_in_house": true,
+      "autonomy": "act",
+      "tools": [
+        {
+          "name": "read_transactions",
+          "permission": "read",
+          "used_90d": true
+        },
+        {
+          "name": "freeze_card",
+          "permission": "write",
+          "used_90d": true
+        },
+        {
+          "name": "recall_payment",
+          "permission": "payment",
+          "used_90d": true
+        },
+        {
+          "name": "email_customer",
+          "permission": "external",
+          "used_90d": false
+        }
+      ]
+    },
+    {
+      "id": "AI-07",
+      "name": "Life underwriting score",
+      "owner": "Head of Life Underwriting",
+      "business_line": "Insurance",
+      "decisions_per_month": 842,
+      "notes": "Scores life-cover applicants and proposes a premium band; an underwriter confirms.",
+      "type": "ml",
+      "use": "life_health_insurance_pricing",
+      "customer_facing": false,
+      "personal_data": true,
+      "provider": "INTERNAL",
+      "built_in_house": true,
+      "autonomy": "act-with-approval"
+    },
+    {
+      "id": "AI-08",
+      "name": "Briefing assistant",
+      "owner": "",
+      "business_line": "Executive Office",
+      "decisions_per_month": 73,
+      "notes": "Prepares talking points and a first draft of briefing notes from internal documents.",
+      "type": "genai",
+      "use": "internal-productivity",
+      "customer_facing": false,
+      "personal_data": false,
+      "provider": "P-01",
+      "built_in_house": true,
+      "autonomy": "suggest"
+    }
+  ]
+}

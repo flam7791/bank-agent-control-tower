@@ -6,7 +6,7 @@ abstract: "Agentic AI control tower for a bank: inventory, risk tiers, proposed 
 authors:
   - given-names: Flavio
     family-names: Mericio
-version: 0.2.1
+version: 0.3.0
 date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/flam7791/bank-agent-control-tower"

@@ -1,0 +1,28 @@
+{
+  "providers": [
+    {
+      "id": "P-01",
+      "service": "Large language model API",
+      "critical_or_important": true,
+      "in_register": true,
+      "exit_plan_tested": null,
+      "data_location": "EU"
+    },
+    {
+      "id": "P-02",
+      "service": "Contact-centre voice analytics",
+      "critical_or_important": false,
+      "in_register": true,
+      "exit_plan_tested": null,
+      "data_location": "EU"
+    },
+    {
+      "id": "P-03",
+      "service": "Applicant tracking",
+      "critical_or_important": false,
+      "in_register": false,
+      "exit_plan_tested": null,
+      "data_location": "US"
+    }
+  ]
+}

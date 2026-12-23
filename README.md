@@ -2,17 +2,19 @@
 
 [![checks](https://github.com/flam7791/bank-agent-control-tower/actions/workflows/checks.yml/badge.svg)](https://github.com/flam7791/bank-agent-control-tower/actions/workflows/checks.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-**One view of every AI model, assistant and agent in a bank: risk tier, proposed EU AI Act category, the controls each one owes under model-risk, DORA and data-protection rules, what its agents are allowed to do without a human, which providers it depends on, and the decisions the AI risk committee has to take this month. An agent drafts the committee paper; the committee decides.**
+**One register of a bank's AI, and what the risk committee has to decide this month.**
+
+**[Try it in your browser](https://flam7791.github.io/bank-agent-control-tower/)**, nothing to install. Chapter 5 of 6 of the [Northwind story](https://github.com/flam7791/governed-ai-platform/tree/main/northwind): one fictional group, eight AI uses, six tools.
+
+**The problem.** Banks have a process for scorecards. Assistants and agents arrive faster than it was built for, come from a few providers, and some of them can act: freeze a card, recall a payment, write to a customer.
+
+[![The demo page: a payments agent with five serious control gaps](docs/img/demo.png)](https://flam7791.github.io/bank-agent-control-tower/)
+
+**The result.** Each system gets a risk tier, the controls it owes and the ones it lacks. In the example, a popular payments agent turns out to move money with nobody's approval and no tested way to stop it. An AI agent drafts the committee paper; the committee decides.
 
 > **Resumen en español.** Un único registro de los modelos, asistentes y agentes de IA de un banco: nivel de riesgo, categoría propuesta del Reglamento de IA de la UE, controles exigidos por la SS1/23 de la PRA, DORA y el RGPD, lo que cada agente puede hacer sin aprobación humana y la concentración en proveedores. Un agente de Claude redacta la nota para el comité de riesgos de IA con cada decisión y sus opciones; el comité decide. Las clasificaciones son propuestas para los servicios jurídicos, no una opinión de cumplimiento.
 
-![The register, provider concentration and committee decisions for the sample bank](docs/img/example-output.png)
-
-*Rendered from the committed example output, synthetic data; see the [full register](reports/example/register.md).*
-
-## The problem
-
-Banks already run model-risk management for scorecards and pricing models. Generative assistants and agents arrive faster than that process was built for, they come from a handful of providers, and some of them can act: freeze a card, recall a payment, write to a customer. Supervisors are moving at different speeds: the UK PRA's SS1/23 covers AI models for banks with internal-model approval and is expected proportionately of others; the US agencies replaced SR 11-7 in April 2026 with guidance that leaves generative and agentic AI to the bank's wider governance; the EU AI Act's high-risk regime now starts on 2 December 2027; and since January 2025 DORA has governed EU banks' arrangements with AI providers as ICT third parties. A risk committee needs one register that turns all of that into findings, owners and decisions.
+> Independent project. Every organisation in it is fictional and all data is synthetic. AI Act categories are proposals for counsel.
 
 ## What it does
 
@@ -38,6 +40,8 @@ flowchart LR
 6. **Draft the committee paper** with the `committee-pack` agent skill: decisions first, each with its options exactly as listed, red systems with every high finding, provider concentration and the dates ahead. It never recommends an option or claims a decision.
 
 ## Example (synthetic data)
+
+![The register, provider concentration and committee decisions for the sample bank](docs/img/example-output.png)
 
 Brightwater Bank (fictional), 12 systems including 3 agents ([register](reports/example/register.md), [example paper](reports/example/paper.md)):
 
@@ -95,6 +99,4 @@ More in [docs/design-decisions.md](docs/design-decisions.md).
 
 ## Author
 
-Built by Flavio ([@flam7791](https://github.com/flam7791)), who designs AI governance, information security and data management for large organisations (ISO 27001 and ISO 42001 mapping, CDMP) and builds AI automation for SMEs; earlier a portfolio manager in investment funds.
-
-MIT licence.
+Built by Flavio ([@flam7791](https://github.com/flam7791)). MIT licence.

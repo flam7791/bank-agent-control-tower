@@ -1,6 +1,6 @@
 [project]
 name = "agentct"
-version = "0.2.1"
+version = "0.3.0"
 description = "Agentic AI control tower for a bank: inventory, tiers, proposed AI Act categories, controls, agent permissions and provider concentration."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,6 +25,7 @@ mccabe.max-complexity = 15
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501", "E402"]
+"site/demo.py" = ["E501"]  # sentences for the page
 "evals/*" = ["E501", "C901"]
 
 [tool.mypy]
